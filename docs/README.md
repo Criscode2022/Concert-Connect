@@ -11,7 +11,7 @@ Documentación de producto, arquitectura y testing. El portfolio la lee de esta 
 | 05  | [Superficie API](./05-api.md)                        |
 | 06  | [Autenticación Neon Auth](./06-auth.md)              |
 | 07  | [Modelo de datos](./07-data-model.md)                |
-| 08  | [Deploy Vercel](./08-deploy-vercel.md)               |
+| 08  | [Deploy](./08-deploy-vercel.md)                      |
 | 09  | [Decisiones de producto y tech](./09-decisions.md)   |
 | 10  | [Retos y resultados](./10-challenges-results.md)     |
 | 11  | [Front · React](./11-angular-skill.md)               |

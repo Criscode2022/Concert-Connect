@@ -12,9 +12,9 @@ El repo se llama `Concert-Connect`; la marca es **Conciergo** (en la interfaz, _
 
 ## Enlaces
 
-- **Web:** [conciergo-sigma.vercel.app](https://conciergo-sigma.vercel.app)
+- **Web:** [conciergo.cristiancode.dev](https://conciergo.cristiancode.dev)
 - **GitHub:** [Criscode2022/Concert-Connect](https://github.com/Criscode2022/Concert-Connect)
-- **Salud de la API:** [`/api/healthz`](https://conciergo-sigma.vercel.app/api/healthz) responde `{"status":"ok"}`
+- **Salud de la API:** [`/api/healthz`](https://conciergo.cristiancode.dev/api/healthz) responde `{"status":"ok"}`
 
 ## Stack
 
@@ -26,7 +26,7 @@ El repo se llama `Concert-Connect`; la marca es **Conciergo** (en la interfaz, _
 | Auth     | Neon Auth (Better Auth). La API verifica el JWT con `jose` contra el JWKS de Neon Auth                       |
 | Datos    | Neon Postgres en Frankfurt (`eu-central-1`) con Drizzle ORM sobre `pg`                                       |
 | Mapa     | Google Maps JavaScript API con marcadores avanzados                                                          |
-| Deploy   | Vercel: el front como estáticos y la API como una sola función                                               |
+| Deploy   | Hosting propio en un Mac (`conciergo.cristiancode.dev`): un proceso Node sirve la web, la API y Socket.io    |
 | Monorepo | pnpm 11 con workspaces y catálogo de versiones, TypeScript 5.9, Node 22 o superior                           |
 
 ## En cifras
@@ -41,7 +41,7 @@ El repo se llama `Concert-Connect`; la marca es **Conciergo** (en la interfaz, _
 
 ## Historia
 
-El proyecto nació en Replit en junio de 2026 con Clerk como login. En agosto pasó a Vercel y Neon Auth (`Replace Clerk and Replit with Neon Auth and Vercel`), y en septiembre la base de datos se movió a un proyecto Neon en Frankfurt. Quedan restos de Replit que no se despliegan: `artifacts/mockup-sandbox`, `attached_assets/` y `scripts/post-merge.sh`.
+El proyecto nació en Replit en junio de 2026 con Clerk como login. En agosto pasó a Vercel y Neon Auth (`Replace Clerk and Replit with Neon Auth and Vercel`), y en septiembre la base de datos se movió a un proyecto Neon en Frankfurt. El 9 de diciembre de 2026, con el alias de Vercel ya caído, pasó al hosting propio del autor en `conciergo.cristiancode.dev`. Quedan restos de Replit que no se despliegan: `artifacts/mockup-sandbox`, `attached_assets/` y `scripts/post-merge.sh`.
 
 ## Cómo leer esta documentación
 
@@ -53,7 +53,7 @@ El proyecto nació en Replit en junio de 2026 con Clerk como login. En agosto pa
 | [Superficie API](./05-api.md)                    | Las 15 operaciones y el handshake del chat             |
 | [Autenticación](./06-auth.md)                    | Del login de Neon Auth al usuario de la base de datos  |
 | [Modelo de datos](./07-data-model.md)            | Tablas, borrados en cascada y cómo se crea el esquema  |
-| [Deploy en Vercel](./08-deploy-vercel.md)        | Cómo llega `main` a producción y cómo se arranca local |
+| [Deploy](./08-deploy-vercel.md)                  | Cómo llega `main` a producción y cómo se arranca local |
 | [Decisiones](./09-decisions.md)                  | Por qué está hecho así                                 |
 | [Retos y resultados](./10-challenges-results.md) | Lo que costó, lo que funciona y lo que falta           |
 | [Front · React](./11-angular-skill.md)           | Las prácticas del cliente React                        |

@@ -49,7 +49,7 @@ Cada bolo se devuelve con `createdBy` (el perfil de quien lo creó), `attendeesC
 
 ## Chat en vivo (Socket.io)
 
-Ruta: `/api/socket.io`. Solo existe cuando la API corre como servidor (en local); en Vercel responde 404 (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
+Ruta: `/api/socket.io`. Existe cuando la API corre como servidor: en local y en producción (en producción, por polling; la subida a WebSocket no pasa el proxy) (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
 
 El cliente se conecta con `{ token, matchId }` en el handshake. El servidor verifica el JWT, busca al usuario y comprueba que la conexión es suya; si algo falla, rechaza el socket con `Invalid token`, `User not found` o `Forbidden`. Después une el socket a la sala `chat:<matchId>`, donde se emite `new_message` con el mismo JSON que devuelve el `POST`.
 

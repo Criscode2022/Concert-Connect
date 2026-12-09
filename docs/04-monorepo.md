@@ -10,7 +10,7 @@ Un workspace pnpm (`pnpm-workspace.yaml`) con aplicaciones en `artifacts/` y lib
 | -------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------- |
 | `artifacts/conciergo`      | `@workspace/conciergo`        | La app React + Vite. Páginas en `src/pages`, layout en `src/components/layout`                  |
 | `artifacts/api-server`     | `@workspace/api-server`       | La API Express: rutas, middlewares de auth, Socket.io y el build con esbuild                    |
-| `api/index.js`             | —                             | La función de Vercel: importa `artifacts/api-server/dist/app.mjs`                               |
+| `api/index.js`             | —                             | La antigua función de Vercel: importa `artifacts/api-server/dist/app.mjs`                       |
 | `lib/api-spec`             | `@workspace/api-spec`         | `openapi.yaml` y la configuración de Orval                                                      |
 | `lib/api-client-react`     | `@workspace/api-client-react` | Hooks de React Query generados, más `custom-fetch.ts` (base `/api`, token, errores)             |
 | `lib/api-zod`              | `@workspace/api-zod`          | Esquemas Zod generados desde el mismo contrato                                                  |
@@ -34,7 +34,7 @@ Un workspace pnpm (`pnpm-workspace.yaml`) con aplicaciones en `artifacts/` y lib
 | `pnpm --filter @workspace/api-spec run codegen` | Regenera hooks y esquemas desde `openapi.yaml` y comprueba los tipos de las librerías |
 | `pnpm --filter @workspace/db run push`          | Aplica el esquema Drizzle a la base de `DATABASE_URL` (`drizzle-kit push`)            |
 
-`pnpm run build` falla hoy porque el typecheck de la web da 8 errores (ver [Testing · integración](./14-testing-integration.md)). Vercel no lo usa: su build llama directamente a los builds de la web y de la API.
+`pnpm run build` falla hoy porque el typecheck de la web da 8 errores (ver [Testing · integración](./14-testing-integration.md)). Producción no lo usa: su build llama directamente a los builds de la web y de la API.
 
 ## Ajustes del workspace
 

@@ -11,9 +11,9 @@ Navegador · SPA React (Vite)
   │  sesión de Neon Auth (cookie) ──► Neon Auth: login, Google, JWT
   │  hooks de Orval + Bearer JWT
   ▼
-Vercel
-  ├─ estáticos: artifacts/conciergo/dist/public
-  └─ /api/* ──► función api/index.js ──► app Express (dist/app.mjs)
+conciergo.cristiancode.dev (Cloudflare ──► proceso Node en el Mac del autor)
+  ├─ estáticos: artifacts/conciergo/dist/public (STATIC_DIR)
+  └─ /api/* ──► servidor Express + Socket.io (dist/index.mjs)
                     │  requireAuth / optionalAuth: JWT verificado con el JWKS
                     ▼
                Neon Postgres (Drizzle + pg)
@@ -26,7 +26,7 @@ El mapa carga la Google Maps JavaScript API directamente desde el navegador.
 
 1. **Hook generado.** Una página llama a un hook de `@workspace/api-client-react`, por ejemplo `useAttendEvent()`. Orval lo genera desde `openapi.yaml`.
 2. **Token.** El `customFetch` del paquete pide el token a `getAccessToken()` (registrado con `setAuthTokenGetter`) y añade `Authorization: Bearer <jwt>`. Sin sesión, la petición sale sin cabecera.
-3. **Vercel.** La regla `/api/:path*` → `/api/index` manda la petición a la función, que importa la app Express ya compilada y la reutiliza entre peticiones.
+3. **Servidor.** Un único proceso Node (`dist/index.mjs`) atiende `/api/*` con la app Express; el resto de rutas devuelve la web, y las que no son ficheros, `index.html`.
 4. **Middleware.** `requireAuth` verifica el JWT y responde 401 si falta o no vale; `optionalAuth` deja pasar a los invitados. Los dos crean el usuario en la tabla `users` la primera vez que lo ven (ver [Autenticación](./06-auth.md)).
 5. **Ruta.** La ruta consulta Drizzle y da forma a la respuesta con funciones como `eventToJson` o `userToJson`: fechas en ISO, nulos explícitos y campos calculados (`attendeesCount`, `isAttending`, `unreadCount`).
 6. **Caché.** TanStack Query guarda la respuesta. Tras apuntarse o borrarse, `invalidateAfterAttendance()` invalida eventos y conexiones para que la siguiente pantalla no enseñe datos viejos.
@@ -35,19 +35,19 @@ El mapa carga la Google Maps JavaScript API directamente desde el navegador.
 
 `artifacts/api-server/build.mjs` compila con esbuild dos entradas:
 
-| Fichero          | Qué es                                       | Dónde se usa                                                |
-| ---------------- | -------------------------------------------- | ----------------------------------------------------------- |
-| `dist/app.mjs`   | Solo la app Express, sin `listen`            | La función de Vercel (`api/index.js`)                       |
-| `dist/index.mjs` | Servidor HTTP en `PORT` (8080) con Socket.io | En local, con `pnpm --filter @workspace/api-server run dev` |
+| Fichero          | Qué es                                       | Dónde se usa                                            |
+| ---------------- | -------------------------------------------- | ------------------------------------------------------- |
+| `dist/app.mjs`   | Solo la app Express, sin `listen`            | La antigua función de Vercel (`api/index.js`)           |
+| `dist/index.mjs` | Servidor HTTP en `PORT` (8080) con Socket.io | En local y en producción; con `STATIC_DIR` sirve la web |
 
-Separar la app del servidor es lo que permite meter Express en una función. El precio es el chat en vivo: Socket.io necesita un servidor que siga abierto, y en Vercel no lo hay.
+Separar la app del servidor permitía meter Express en una función de Vercel, sin chat en vivo. Desde el 9 de diciembre de 2026 producción corre el servidor completo, así que Socket.io está en marcha.
 
 ## Cómo llega un mensaje
 
 1. El cliente envía `POST /api/matches/:matchId/messages`.
 2. La API comprueba que la persona pertenece a la conexión, guarda el mensaje y llama a `broadcastMessage()`.
 3. **En local**, Socket.io emite `new_message` a la sala `chat:<matchId>` y el otro navegador lo añade a la caché al instante.
-4. **En Vercel** no hay servidor de Socket.io (`/api/socket.io` responde 404), así que `broadcastMessage()` no hace nada. El otro lado ve el mensaje cuando su caché se refresca: al volver a la pestaña, al reconectar o al abrir el chat. La lista de conexiones se vuelve a pedir cada 20 segundos.
+4. **En producción** el servidor de Socket.io responde (`/api/socket.io` abre sesión por polling), pero el proxy público rechaza la subida a WebSocket con un 400 y el cliente pide WebSocket primero, así que el chat en vivo no está comprobado allí (9 de diciembre de 2026). Si el evento no llega, el otro lado ve el mensaje cuando su caché se refresca: al volver a la pestaña, al reconectar o al abrir el chat. La lista de conexiones se vuelve a pedir cada 20 segundos.
 
 ## Estado en el cliente
 
@@ -57,7 +57,7 @@ Separar la app del servidor es lo que permite meter Express en una función. El 
 
 ## Base de datos
 
-`lib/db` exporta `db` como un `Proxy`: el pool de `pg` (máximo 5 conexiones) se crea en la primera consulta. Así importar el paquete no exige `DATABASE_URL`, y una función de Vercel que solo responde `/api/healthz` no abre conexiones.
+`lib/db` exporta `db` como un `Proxy`: el pool de `pg` (máximo 5 conexiones) se crea en la primera consulta. Así importar el paquete no exige `DATABASE_URL`, y una petición que solo pide `/api/healthz` no abre conexiones.
 
 ## Carga del front
 

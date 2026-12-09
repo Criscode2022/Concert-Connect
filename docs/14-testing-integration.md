@@ -37,7 +37,7 @@ Los 8 errores de la web tienen tres causas:
 | 4       | `event-map.tsx`                     | No están instalados los tipos de Google Maps (`@types/google.maps`), así que `google.maps` no existe para TypeScript   |
 | 1       | `event-map.tsx`                     | `setOptions({ key, version: "weekly" })`: la versión 2 del loader ya no acepta `version`                               |
 
-Ninguno rompe el build: Vite compila sin comprobar tipos y Vercel no ejecuta `typecheck`. Pero `pnpm run build`, que empieza por el typecheck, sí falla.
+Ninguno rompe el build: Vite compila sin comprobar tipos y el build de producción no ejecuta `typecheck`. Pero `pnpm run build`, que empieza por el typecheck, sí falla.
 
 ## Lo que el typecheck no ve
 

@@ -8,7 +8,7 @@ No hay ningún workflow que compile o pruebe el código. El único fichero en `.
 
 ## Lo que hace de puerta hoy
 
-El build de Vercel en cada push a `main`. Si Vite o esbuild no pueden compilar, el deploy falla y producción sigue con la versión anterior. Un error de tipos no lo para, porque ese build no ejecuta `tsc`.
+El build del hosting propio en cada push a `main`. Si Vite o esbuild no pueden compilar, el deploy falla y producción sigue con la versión anterior. Un error de tipos no lo para, porque ese build no ejecuta `tsc`.
 
 ## Un primer workflow
 

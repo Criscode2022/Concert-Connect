@@ -1,27 +1,27 @@
 ---
-title: Deploy Vercel
+title: Deploy
 ---
 
-# Deploy en Vercel
+# Deploy
 
-**Producción:** [conciergo-sigma.vercel.app](https://conciergo-sigma.vercel.app). Un solo proyecto de Vercel sirve la web y la API desde el mismo dominio, así que no hace falta CORS entre ellas.
+**Producción:** [conciergo.cristiancode.dev](https://conciergo.cristiancode.dev), desde el 9 de diciembre de 2026. Corre en el hosting propio del autor: un Mac que compila cada push a `main` y mantiene la app como un proceso Node. Cloudflare sirve el nombre y reenvía cada petición a ese proceso, que entrega la web, la API y Socket.io desde el mismo dominio, así que no hace falta CORS entre ellas.
 
-## Qué hace Vercel con `main`
+Antes estaba en Vercel, en `conciergo-sigma.vercel.app`. Ese alias dejó de existir (404 `DEPLOYMENT_NOT_FOUND`) y la app se movió aquí.
 
-Todo está en `vercel.json`:
+## Qué pasa con `main`
 
-| Paso      | Configuración                                                                                                 |
-| --------- | ------------------------------------------------------------------------------------------------------------- |
-| Cuándo    | Solo los pushes a `main` despliegan; las previews de otras ramas están desactivadas (`git.deploymentEnabled`) |
-| Instalar  | `pnpm install --frozen-lockfile`                                                                              |
-| Compilar  | `pnpm --filter @workspace/conciergo run build && pnpm --filter @workspace/api-server run build`               |
-| Estáticos | `artifacts/conciergo/dist/public`                                                                             |
-| API       | `api/index.js` como función, con `artifacts/api-server/dist/**` incluido y hasta 30 segundos por petición     |
-| Rutas     | `/api/:path*` → `/api/index`; cualquier otra ruta → `/index.html`, para que el router del cliente resuelva    |
+| Paso      | Configuración                                                                                                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cuándo    | Cada push a `main`; el hosting revisa la rama cada pocos segundos                                                                                       |
+| Instalar  | `corepack pnpm install --frozen-lockfile` (pnpm no está en el PATH del build; corepack usa la versión de `packageManager`)                              |
+| Compilar  | `corepack pnpm --filter @workspace/conciergo run build && corepack pnpm --filter @workspace/api-server run build`                                       |
+| Arrancar  | `NODE_ENV=production STATIC_DIR=artifacts/conciergo/dist/public node --enable-source-maps artifacts/api-server/dist/index.mjs`                          |
+| Estáticos | Los sirve el mismo servidor: `/assets/*` con caché de un año (llevan hash), el resto sin caché y cualquier ruta que no es fichero devuelve `index.html` |
+| API       | `/api/*`, la app Express de `dist/app.mjs` dentro del servidor de `dist/index.mjs`                                                                      |
 
-`api/index.js` importa la app la primera vez y la guarda para las siguientes peticiones de la misma instancia. Si la importación falla (por ejemplo, por un módulo que falta en el bundle), responde 500 con `{"error":"API failed to start"}` y el motivo, en lugar de un error genérico de Vercel.
+El build de producción no ejecuta el typecheck, así que un error de tipos no bloquea el deploy. El proxy corta una petición a los 26 segundos aproximadamente.
 
-El build de Vercel no ejecuta el typecheck, así que un error de tipos no bloquea el deploy.
+`vercel.json` y `api/index.js` siguen en el repo por si se vuelve a Vercel; el hosting actual lee de `vercel.json` solo avisos.
 
 ## Variables de entorno
 
@@ -31,16 +31,18 @@ El build de Vercel no ejecuta el typecheck, así que un error de tipos no bloque
 | `NEON_AUTH_BASE_URL`       | API   | El JWKS y el emisor de los tokens (`NEON_AUTH_URL` también vale)                               |
 | `VITE_NEON_AUTH_URL`       | Front | El cliente de Neon Auth. Tiene un valor por defecto en `src/lib/auth.ts`                       |
 | `VITE_GOOGLE_MAPS_API_KEY` | Front | La clave de Maps. Es pública por naturaleza: conviene restringirla por dominio en Google Cloud |
+| `STATIC_DIR`               | API   | La carpeta de la web compilada. Va en el comando de arranque                                   |
 | `LOG_LEVEL`                | API   | Opcional, `info` por defecto                                                                   |
 
-Las `VITE_*` se escriben en el JavaScript durante el build: cambiarlas exige un deploy nuevo.
+Las `VITE_*` se escriben en el JavaScript durante el build: cambiarlas exige un deploy nuevo. `VITE_GOOGLE_MAPS_API_KEY` no está puesta (tampoco lo estaba en Vercel), así que el mapa muestra «Clave de API de Google Maps no configurada».
 
-La base de datos y Neon Auth son el proyecto Neon `concert-connect-eu`, en Frankfurt.
+La base de datos y Neon Auth son el proyecto Neon `concert-connect-eu`, en Frankfurt. Neon Auth confía en `https://conciergo.cristiancode.dev`; un dominio nuevo tiene que añadirse ahí para que el login redirija bien.
 
-## Lo que no hay en Vercel
+## Lo que falta
 
-- **Socket.io.** Una función no mantiene conexiones abiertas, así que el chat no llega en vivo en producción; se ve al refrescar (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
+- **WebSocket.** El servidor de Socket.io responde y abre sesión por polling, pero el proxy público rechaza la subida a WebSocket (400). El cliente pide WebSocket primero, así que el chat en vivo no está comprobado en producción; si no llega, el mensaje aparece al refrescar (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
 - **Migraciones en el deploy.** El esquema se aplica a mano con `drizzle-kit push` antes de desplegar código que lo necesite.
+- **Disponibilidad.** La app depende de que el Mac esté encendido.
 
 ## En local
 

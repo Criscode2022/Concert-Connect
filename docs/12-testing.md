@@ -8,12 +8,12 @@ Conciergo **no tiene tests automatizados**: no hay Vitest, Jest ni Playwright in
 
 Estado a 20 de octubre de 2026:
 
-| Capa                                            | Herramienta             | Qué comprueba                                        | Estado                                                   |
-| ----------------------------------------------- | ----------------------- | ---------------------------------------------------- | -------------------------------------------------------- |
-| [Unitarios](./13-testing-unit.md)               | —                       | —                                                    | No hay                                                   |
-| [Tipos y contrato](./14-testing-integration.md) | `tsc` y Orval           | Que contrato, código generado, API y páginas encajan | Librerías, API y `scripts` pasan; la web da 8 errores    |
-| [Flujos completos](./15-testing-e2e.md)         | A mano, en el navegador | Cartel, mapa, apuntarse, conexiones y chat           | Sin automatizar                                          |
-| [CI](./16-testing-ci.md)                        | —                       | —                                                    | No hay workflow de tests; Vercel no ejecuta el typecheck |
+| Capa                                            | Herramienta             | Qué comprueba                                        | Estado                                                                   |
+| ----------------------------------------------- | ----------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Unitarios](./13-testing-unit.md)               | —                       | —                                                    | No hay                                                                   |
+| [Tipos y contrato](./14-testing-integration.md) | `tsc` y Orval           | Que contrato, código generado, API y páginas encajan | Librerías, API y `scripts` pasan; la web da 8 errores                    |
+| [Flujos completos](./15-testing-e2e.md)         | A mano, en el navegador | Cartel, mapa, apuntarse, conexiones y chat           | Sin automatizar                                                          |
+| [CI](./16-testing-ci.md)                        | —                       | —                                                    | No hay workflow de tests; el build de producción no ejecuta el typecheck |
 
 ## Comandos
 
