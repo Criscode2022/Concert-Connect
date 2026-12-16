@@ -51,7 +51,7 @@ export default function EventMap() {
       return;
     }
 
-    setOptions({ key: apiKey, version: "weekly" });
+    setOptions({ key: apiKey, v: "weekly" });
 
     importLibrary("maps")
       .then(() => importLibrary("marker"))

@@ -8,7 +8,7 @@
     }
   },
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @workspace/conciergo run build && pnpm --filter @workspace/api-server run build",
+  "buildCommand": "pnpm exec tsc --build && pnpm --filter @workspace/conciergo --filter @workspace/api-server run typecheck && pnpm --filter @workspace/conciergo run build && pnpm --filter @workspace/api-server run build",
   "outputDirectory": "artifacts/conciergo/dist/public",
   "functions": {
     "api/index.js": {

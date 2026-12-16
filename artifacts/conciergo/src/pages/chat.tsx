@@ -6,6 +6,7 @@ import {
   useListMessages,
   useSendMessage,
   getListMessagesQueryKey,
+  getGetMatchQueryKey,
 } from "@workspace/api-client-react";
 import { useAuth } from "@/hooks/use-auth";
 import { getAccessToken } from "@/lib/auth";
@@ -27,12 +28,13 @@ export default function Chat() {
   const [input, setInput] = useState("");
 
   const { data: match, isLoading: matchLoading } = useGetMatch(matchIdNum, {
-    query: { enabled: !!matchIdNum },
+    query: { enabled: !!matchIdNum, queryKey: getGetMatchQueryKey(matchIdNum) },
   });
 
   const { data: messages, isLoading: messagesLoading } = useListMessages(matchIdNum, {
     query: {
       enabled: !!matchIdNum,
+      queryKey: getListMessagesQueryKey(matchIdNum),
     },
   });
 

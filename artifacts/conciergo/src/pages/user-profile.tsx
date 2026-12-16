@@ -1,5 +1,5 @@
 import { AppLayout } from "@/components/layout/app-layout";
-import { useGetUser } from "@workspace/api-client-react";
+import { useGetUser, getGetUserQueryKey } from "@workspace/api-client-react";
 import { useParams } from "wouter";
 import { Loader2, Music, MapPin, User as UserIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -10,7 +10,7 @@ export default function UserProfile() {
   const { userId } = useParams<{ userId: string }>();
   
   const { data: user, isLoading } = useGetUser(userId, {
-    query: { enabled: !!userId }
+    query: { enabled: !!userId, queryKey: getGetUserQueryKey(userId) }
   });
   
   if (isLoading) {
