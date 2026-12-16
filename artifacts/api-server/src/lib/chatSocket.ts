@@ -5,13 +5,14 @@ import { matchesTable, usersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { logger } from "./logger";
 import { verifyNeonToken } from "./neonAuth";
+import { corsOptions } from "./security";
 
 let io: Server | null = null;
 
 export function initChatSocket(httpServer: HttpServer): void {
   io = new Server(httpServer, {
     path: "/api/socket.io",
-    cors: { origin: true, credentials: true },
+    cors: corsOptions,
   });
 
   io.use(async (socket, next) => {
