@@ -26,11 +26,11 @@ La primera versión, en Replit, usaba Clerk. Al pasar a Vercel en agosto de 2026
 
 ## La app Express separada del servidor
 
-`app.ts` exporta la app y `index.ts` la escucha con Socket.io. Así una función de Vercel puede importar la app sin abrir un puerto. El coste está asumido: en producción no hay chat en vivo.
+`app.ts` exporta la app y `index.ts` la escucha con Socket.io. Así una función de Vercel podía importar la app sin abrir un puerto, a costa de no tener chat en vivo en producción. Desde el 9 de diciembre de 2026 producción arranca el servidor completo (`dist/index.mjs`) en el hosting propio, así que el chat en vivo funciona; `api/index.js` sigue en el repo por si se vuelve a Vercel.
 
 ## Base de datos perezosa
 
-El pool de Postgres se crea en la primera consulta. Una instancia nueva de la función que solo atiende `/api/healthz` arranca sin tocar la base de datos.
+El pool de Postgres se crea en la primera consulta. Un arranque que solo atiende `/api/healthz` no toca la base de datos; se pensó para las instancias de la antigua función de Vercel.
 
 ## Instalaciones con un día de margen
 
@@ -38,4 +38,4 @@ El pool de Postgres se crea en la primera consulta. Una instancia nueva de la fu
 
 ## Solo `main` despliega
 
-Las previews de Vercel están desactivadas. Solo hay una base de datos y un proyecto de Neon Auth, así que una preview trabajaría sobre los datos de producción.
+El hosting propio solo compila `main`, y en Vercel las previews estaban desactivadas. Solo hay una base de datos y un proyecto de Neon Auth, así que una preview trabajaría sobre los datos de producción.
