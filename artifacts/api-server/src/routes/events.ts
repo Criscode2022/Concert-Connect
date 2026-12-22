@@ -1,21 +1,26 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { eventsTable, eventAttendeesTable, matchesTable, usersTable } from "@workspace/db";
-import { eq, and, or, sql, desc } from "drizzle-orm";
+import { eq, ne, gte, asc, and, or, sql, desc, type SQL } from "drizzle-orm";
 import { requireAuth } from "../middlewares/requireAuth";
 import { optionalAuth } from "../middlewares/optionalAuth";
 import { userToJson } from "./users";
+import { DEMO_AUTH_ID, nextDemoDate } from "../lib/demoEvents";
 
 const router = Router();
 
+const FEED_LIMIT = 50;
+
 function eventToJson(event: any, createdBy: any, attendeesCount: number, isAttending: boolean) {
+  const isDemo = createdBy?.authId === DEMO_AUTH_ID;
+  const date = isDemo ? nextDemoDate(event.date, new Date()) : event.date;
   return {
     id: event.id,
     title: event.title,
     artistName: event.artistName,
     venueName: event.venueName,
     venueAddress: event.venueAddress ?? null,
-    date: event.date instanceof Date ? event.date.toISOString() : event.date,
+    date: date instanceof Date ? date.toISOString() : date,
     lat: event.lat,
     lng: event.lng,
     genre: event.genre ?? null,
@@ -24,11 +29,12 @@ function eventToJson(event: any, createdBy: any, attendeesCount: number, isAtten
     createdBy: createdBy ? userToJson(createdBy) : null,
     attendeesCount,
     isAttending,
+    isDemo,
     createdAt: event.createdAt instanceof Date ? event.createdAt.toISOString() : event.createdAt,
   };
 }
 
-async function enrichEvent(event: any, currentUserId: number) {
+export async function enrichEvent(event: any, currentUserId: number) {
   const [createdBy, attendees] = await Promise.all([
     db.query.usersTable.findFirst({ where: eq(usersTable.id, event.createdByUserId) }),
     db.select().from(eventAttendeesTable).where(eq(eventAttendeesTable.eventId, event.id)),
@@ -40,8 +46,10 @@ async function enrichEvent(event: any, currentUserId: number) {
 router.get("/events/stats", requireAuth, async (req, res) => {
   const [totalEvents, totalUsers, upcomingEvents, genreRows] = await Promise.all([
     db.select({ count: sql<number>`count(*)::int` }).from(eventsTable),
-    db.select({ count: sql<number>`count(*)::int` }).from(usersTable),
-    db.select({ count: sql<number>`count(*)::int` }).from(eventsTable).where(sql`date > now()`),
+    db.select({ count: sql<number>`count(*)::int` }).from(usersTable).where(ne(usersTable.authId, DEMO_AUTH_ID)),
+    db.select({ count: sql<number>`count(*)::int` }).from(eventsTable)
+      .innerJoin(usersTable, eq(usersTable.id, eventsTable.createdByUserId))
+      .where(or(eq(usersTable.authId, DEMO_AUTH_ID), gte(eventsTable.date, new Date()))),
     db.select({
       genre: eventsTable.genre,
       count: sql<number>`count(*)::int`,
@@ -60,14 +68,29 @@ router.get("/events", optionalAuth, async (req, res) => {
   const user = (req as any).dbUser;
   const { genre } = req.query as { genre?: string };
 
-  let query = db.select().from(eventsTable).orderBy(desc(eventsTable.date)).$dynamic();
-  if (genre) {
-    query = query.where(eq(eventsTable.genre, genre));
-  }
+  const find = (scope: SQL | undefined) =>
+    db
+      .select({ event: eventsTable })
+      .from(eventsTable)
+      .innerJoin(usersTable, eq(usersTable.id, eventsTable.createdByUserId))
+      .where(and(scope, genre ? eq(eventsTable.genre, genre) : undefined))
+      .$dynamic();
 
-  const events = await query.limit(50);
-  const enriched = await Promise.all(events.map((e) => enrichEvent(e, user?.id ?? -1)));
-  res.json(enriched);
+  // Only concerts that haven't started. Past ones stay in the database and at /events/:eventId, with
+  // their RSVPs, matches and chats. Demo concerts are always upcoming, whatever date is stored.
+  const [upcoming, demo] = await Promise.all([
+    find(and(ne(usersTable.authId, DEMO_AUTH_ID), gte(eventsTable.date, new Date())))
+      .orderBy(asc(eventsTable.date))
+      .limit(FEED_LIMIT),
+    find(eq(usersTable.authId, DEMO_AUTH_ID)),
+  ]);
+
+  const enriched = await Promise.all(
+    [...upcoming, ...demo].map(({ event }) => enrichEvent(event, user?.id ?? -1)),
+  );
+  // Dates are ISO strings in UTC, so they sort as text. Soonest first.
+  enriched.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+  res.json(enriched.slice(0, FEED_LIMIT));
 });
 
 router.post("/events", requireAuth, async (req, res) => {

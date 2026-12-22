@@ -28,6 +28,7 @@ type Event = {
   imageUrl?: string | null;
   attendeesCount: number;
   isAttending: boolean;
+  isDemo?: boolean;
 };
 
 export default function EventMap() {
@@ -310,6 +311,11 @@ export default function EventMap() {
                     <p className="text-base font-bold text-muted-foreground truncate">
                       {selectedEvent.venueName}
                     </p>
+                    {selectedEvent.isDemo && (
+                      <p className="text-xs font-bold uppercase tracking-widest text-foreground mt-2">
+                        Demo · concierto inventado
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-3 text-sm text-foreground font-bold mb-6 relative z-10">

@@ -1,46 +1,27 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
-import { matchesTable, usersTable, eventsTable, messagesTable, eventAttendeesTable } from "@workspace/db";
+import { matchesTable, usersTable, eventsTable, messagesTable } from "@workspace/db";
 import { eq, or, and, desc, sql } from "drizzle-orm";
 import { requireAuth } from "../middlewares/requireAuth";
 import { userToJson } from "./users";
+import { enrichEvent } from "./events";
 import { broadcastMessage } from "../lib/chatSocket";
 
 const router = Router();
 
 async function enrichMatch(match: any, currentUserId: number) {
   const otherUserId = match.userId1 === currentUserId ? match.userId2 : match.userId1;
-  const [otherUser, event, lastMessageRows, unreadRows, attendees] = await Promise.all([
+  const [otherUser, event, lastMessageRows, unreadRows] = await Promise.all([
     db.query.usersTable.findFirst({ where: eq(usersTable.id, otherUserId) }),
     db.query.eventsTable.findFirst({ where: eq(eventsTable.id, match.eventId) }),
     db.select().from(messagesTable).where(eq(messagesTable.matchId, match.id)).orderBy(desc(messagesTable.createdAt)).limit(1),
     db.select({ count: sql<number>`count(*)::int` }).from(messagesTable).where(
       and(eq(messagesTable.matchId, match.id), sql`sender_id != ${currentUserId}`)
     ),
-    db.select().from(eventAttendeesTable).where(eq(eventAttendeesTable.eventId, match.eventId)),
   ]);
 
   const lastMessage = lastMessageRows[0] ?? null;
-  const createdByUser = event ? await db.query.usersTable.findFirst({ where: eq(usersTable.id, event.createdByUserId) }) : null;
-  const isAttending = attendees.some((a) => a.userId === currentUserId);
-
-  const eventJson = event ? {
-    id: event.id,
-    title: event.title,
-    artistName: event.artistName,
-    venueName: event.venueName,
-    venueAddress: event.venueAddress ?? null,
-    date: event.date instanceof Date ? event.date.toISOString() : event.date,
-    lat: event.lat,
-    lng: event.lng,
-    genre: event.genre ?? null,
-    imageUrl: event.imageUrl ?? null,
-    createdByUserId: event.createdByUserId,
-    createdBy: createdByUser ? userToJson(createdByUser) : null,
-    attendeesCount: attendees.length,
-    isAttending,
-    createdAt: event.createdAt instanceof Date ? event.createdAt.toISOString() : event.createdAt,
-  } : null;
+  const eventJson = event ? await enrichEvent(event, currentUserId) : null;
 
   return {
     id: match.id,

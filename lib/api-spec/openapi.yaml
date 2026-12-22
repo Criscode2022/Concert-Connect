@@ -89,7 +89,7 @@ paths:
     get:
       operationId: listEvents
       tags: [events]
-      summary: List all events
+      summary: List upcoming events, soonest first
       parameters:
         - name: lat
           in: query
@@ -374,6 +374,9 @@ components:
           type: integer
         isAttending:
           type: boolean
+        isDemo:
+          type: boolean
+          description: Invented concert shown as sample data. Its date always stays in the future.
         createdAt:
           type: string
           format: date-time

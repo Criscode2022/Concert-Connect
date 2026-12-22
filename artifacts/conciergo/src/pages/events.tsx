@@ -161,6 +161,12 @@ export default function Events() {
             Cartelera
           </h1>
 
+          {!showSkeleton && events?.some((event) => event.isDemo) && (
+            <p className="text-sm font-medium text-muted-foreground mb-5">
+              Los conciertos con la etiqueta «Demo» son datos de demostración: artistas y recintos son inventados.
+            </p>
+          )}
+
           {showSkeleton && (
             <div className="flex flex-wrap gap-2">
               <Skeleton className="h-8 w-20 rounded-lg border-2 border-foreground/15" />
@@ -258,6 +264,12 @@ export default function Events() {
                         >
                           {event.genre}
                         </button>
+                      )}
+
+                      {event.isDemo && (
+                        <span className="absolute bottom-3 left-3 bg-foreground text-background px-2.5 py-1 rounded-lg font-bold text-xs uppercase tracking-widest z-10">
+                          Demo
+                        </span>
                       )}
 
                       {/* Date badge — top right */}

@@ -49,6 +49,8 @@ export interface Event {
   createdBy?: User;
   attendeesCount?: number;
   isAttending?: boolean;
+  /** Invented concert shown as sample data. Its date always stays in the future. */
+  isDemo?: boolean;
   createdAt?: string;
 }
 

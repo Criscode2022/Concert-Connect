@@ -74,7 +74,7 @@ export const GetUserResponse = zod.object({
 
 
 /**
- * @summary List all events
+ * @summary List upcoming events, soonest first
  */
 export const ListEventsQueryParams = zod.object({
   "lat": zod.coerce.number().optional(),
@@ -107,6 +107,7 @@ export const ListEventsResponseItem = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 })
 export const ListEventsResponse = zod.array(ListEventsResponseItem)
@@ -156,6 +157,7 @@ export const CreateEventResponse = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 })
 
@@ -191,6 +193,7 @@ export const GetEventResponse = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 })
 
@@ -236,6 +239,7 @@ export const AttendEventResponse = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 })
 
@@ -294,6 +298,7 @@ export const ListMatchesResponseItem = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 }).optional(),
   "userId1": zod.number(),
@@ -356,6 +361,7 @@ export const GetMatchResponse = zod.object({
 }).optional(),
   "attendeesCount": zod.number().optional(),
   "isAttending": zod.boolean().optional(),
+  "isDemo": zod.boolean().optional().describe('Invented concert shown as sample data. Its date always stays in the future.'),
   "createdAt": zod.coerce.date().optional()
 }).optional(),
   "userId1": zod.number(),

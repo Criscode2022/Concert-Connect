@@ -132,6 +132,12 @@ export default function EventDetail() {
               </div>
             </div>
 
+            {event.isDemo && (
+              <p className="mb-6 rounded-xl border-2 border-dashed border-foreground/40 bg-background p-4 font-medium text-foreground">
+                <strong>Demo.</strong> Este concierto es un dato de demostración: el artista y el recinto son inventados.
+              </p>
+            )}
+
             <div className="flex gap-4">
               {isSignedIn ? (
                 <Button 

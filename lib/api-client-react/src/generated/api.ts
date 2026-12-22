@@ -376,7 +376,7 @@ export const getListEventsUrl = (params?: ListEventsParams,) => {
 }
 
 /**
- * @summary List all events
+ * @summary List upcoming events, soonest first
  */
 export const listEvents = async (params?: ListEventsParams, options?: RequestInit): Promise<Event[]> => {
 
@@ -423,7 +423,7 @@ export type ListEventsQueryError = ErrorType<unknown>
 
 
 /**
- * @summary List all events
+ * @summary List upcoming events, soonest first
  */
 
 export function useListEvents<TData = Awaited<ReturnType<typeof listEvents>>, TError = ErrorType<unknown>>(
