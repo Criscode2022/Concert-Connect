@@ -4,30 +4,29 @@ title: Testing · visión
 
 # Testing · visión
 
-Conciergo **no tiene tests automatizados**: no hay Vitest, Jest ni Playwright instalados y no hay ficheros `*.spec.*` ni `*.test.*`. Lo que se comprueba hoy es el **typecheck del workspace**, la cadena del **contrato OpenAPI** y un **recorrido a mano** por la app.
+La API tiene **46 tests automatizados** que corren en cada push, junto al typecheck y al build. Hacen peticiones HTTP a la app Express de verdad, con tokens firmados y un Postgres en memoria. La web no tiene tests: la cubren el typecheck y un recorrido a mano.
 
-Estado a 20 de octubre de 2026:
+Estado a 22 de diciembre de 2026:
 
-| Capa                                            | Herramienta             | Qué comprueba                                        | Estado                                                                   |
-| ----------------------------------------------- | ----------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Unitarios](./13-testing-unit.md)               | —                       | —                                                    | No hay                                                                   |
-| [Tipos y contrato](./14-testing-integration.md) | `tsc` y Orval           | Que contrato, código generado, API y páginas encajan | Librerías, API y `scripts` pasan; la web da 8 errores                    |
-| [Flujos completos](./15-testing-e2e.md)         | A mano, en el navegador | Cartel, mapa, apuntarse, conexiones y chat           | Sin automatizar                                                          |
-| [CI](./16-testing-ci.md)                        | —                       | —                                                    | No hay workflow de tests; el build de producción no ejecuta el typecheck |
+| Capa                                                 | Herramienta                      | Qué comprueba                                               | Estado          |
+| ---------------------------------------------------- | -------------------------------- | ----------------------------------------------------------- | --------------- |
+| [Unitarios](./13-testing-unit.md)                    | Vitest                           | La fecha de los bolos de demostración                       | Pasan           |
+| [API, tipos y contrato](./14-testing-integration.md) | Vitest, Supertest, PGlite, `tsc` | Conexiones, acceso, cartel y chat; que los paquetes encajan | Pasan           |
+| [Flujos completos](./15-testing-e2e.md)              | A mano, en el navegador          | Cartel, mapa, apuntarse, conexiones y chat                  | Sin automatizar |
+| [CI](./16-testing-ci.md)                             | GitHub Actions                   | Typecheck, tests y build en cada push                       | Activo          |
 
 ## Comandos
 
 ```bash
 pnpm install
+pnpm test                                        # los tests de la API
 pnpm run typecheck                               # tsc de librerías, apps y scripts
 pnpm --filter @workspace/api-spec run codegen    # regenera desde openapi.yaml y compila las librerías
 ```
 
-## Por dónde empezar
+Los tests no necesitan `DATABASE_URL`, cuentas ni red.
 
-El código tiene piezas fáciles de probar sin red. Cada documento de esta sección señala las que tocaría primero:
+## Lo que falta
 
-1. **Unitarios** de las funciones puras de la API: `profileFromPayload`, `readBearerToken` y la regla de parejas de las conexiones.
-2. **Integración HTTP** con Supertest sobre `app` (se puede importar sin abrir un puerto) y una rama de Neon para cada ejecución.
-3. **Un flujo completo** con Playwright: dos cuentas de prueba que se apuntan al mismo bolo y se escriben.
-4. **Un workflow** que ejecute el typecheck en cada push, una vez arreglados los 8 errores.
+1. **Un flujo completo** con Playwright: dos cuentas de prueba que se apuntan al mismo bolo y se escriben.
+2. **La web:** `getAccessToken()` y la política de reintentos del `QueryClient`.

@@ -14,3 +14,6 @@ description: Non-obvious backend/frontend decisions for the ConcierGo concert-ma
 - **FK cascade trap**: `events.created_by_user_id` is `onDelete: cascade`. Deleting a user who created events deletes those events (and cascades to attendees/matches/messages). Before deleting any user, reassign `created_by_user_id` to a surviving user first.
 
 - **No seed users**: fake seed users (`clerk_id LIKE 'seed_user_%'`) were purged — they polluted matches with phantom users nobody could log in as. Do NOT reintroduce fake users; seed only events if needed.
+
+- **Demo concerts never go stale**: `lib/db/seed/demo-concerts.sql` (insert-only, repeatable) adds eight invented concerts owned by `auth_id = 'system-conciergo-demo'`. The API marks them `isDemo` and rolls their date forward in 56-day cycles on read (`artifacts/api-server/src/lib/demoEvents.ts`); the feed hides everything else that has started. If you add demo concerts, keep them inside that eight-week spread.
+  - **Why:** the first six concerts expired and used real artists' names. They stay in the database because real people's RSVPs, matches and a message hang from them. Don't delete them.

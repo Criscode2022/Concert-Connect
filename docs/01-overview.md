@@ -36,8 +36,8 @@ El repo se llama `Concert-Connect`; la marca es **Conciergo** (en la interfaz, _
 | Rutas del front       | 10: landing, acceso, eventos, mapa, nuevo bolo, ficha, conexiones, chat, perfil y perfil de otra persona |
 | Operaciones de la API | 15 en el contrato OpenAPI                                                                                |
 | Tablas                | 5: `users`, `events`, `event_attendees`, `matches`, `messages`                                           |
-| Bolos en producción   | 6, en Madrid y Barcelona, uno por género (20 de octubre de 2026)                                         |
-| Tests                 | Ninguno automatizado. Ver [Testing · visión](./12-testing.md)                                            |
+| Bolos en cartel       | 8 de demostración, con artistas y recintos inventados (22 de diciembre de 2026)                          |
+| Tests                 | 46, en cada push (22 de diciembre de 2026). Ver [Testing · visión](./12-testing.md)                      |
 
 ## Historia
 

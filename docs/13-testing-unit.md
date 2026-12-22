@@ -4,7 +4,9 @@ title: Testing · unitarios
 
 # Testing · unitarios
 
-No hay tests unitarios ni un runner instalado. Estas son las piezas que no necesitan base de datos ni red y que serían las primeras en tenerlos.
+Casi todo se prueba a través de la API (ver [integración](./14-testing-integration.md)). La única función con un test propio es `nextDemoDate()`, que decide cuándo un bolo de demostración salta a su siguiente fecha: justo al empezar, ni un milisegundo antes.
+
+Estas piezas tampoco necesitan base de datos ni red, y aún no tienen un test propio.
 
 ## El perfil que sale de un token
 
@@ -35,7 +37,7 @@ const u1 = Math.min(user.id, attendee.userId);
 const u2 = Math.max(user.id, attendee.userId);
 ```
 
-Hoy vive dentro de la ruta. Sacarla a una función (`pairFor(a, b)`) permitiría probar que `pairFor(7, 3)` y `pairFor(3, 7)` dan lo mismo.
+Vive dentro de la ruta y se prueba desde fuera: tres personas se apuntan empezando por la de id más alto, y las parejas salen ordenadas y sin duplicados.
 
 ## En el front
 
@@ -44,4 +46,4 @@ Hoy vive dentro de la ruta. Sacarla a una función (`pairFor(a, b)`) permitiría
 
 ## Con qué
 
-Vitest encaja con el resto del workspace (Vite y ESM) y no necesita navegador para estas funciones.
+Vitest, en `artifacts/api-server/vitest.config.ts`. Los tests están en `artifacts/api-server/src/test/`.

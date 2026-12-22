@@ -14,14 +14,14 @@ Antes estaba en Vercel, en `conciergo-sigma.vercel.app`. Ese alias dejó de exis
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Cuándo    | Cada push a `main`; el hosting revisa la rama cada pocos segundos                                                                                       |
 | Instalar  | `corepack pnpm install --frozen-lockfile` (pnpm no está en el PATH del build; corepack usa la versión de `packageManager`)                              |
-| Compilar  | `corepack pnpm --filter @workspace/conciergo run build && corepack pnpm --filter @workspace/api-server run build`                                       |
+| Compilar  | El `buildCommand` de `vercel.json`: typecheck de librerías, web y API, y después los dos builds                                                         |
 | Arrancar  | `NODE_ENV=production STATIC_DIR=artifacts/conciergo/dist/public node --enable-source-maps artifacts/api-server/dist/index.mjs`                          |
 | Estáticos | Los sirve el mismo servidor: `/assets/*` con caché de un año (llevan hash), el resto sin caché y cualquier ruta que no es fichero devuelve `index.html` |
 | API       | `/api/*`, la app Express de `dist/app.mjs` dentro del servidor de `dist/index.mjs`                                                                      |
 
-El build de producción no ejecuta el typecheck, así que un error de tipos no bloquea el deploy. El proxy corta una petición a los 26 segundos aproximadamente.
+Un error de tipos para el build y producción sigue con la versión anterior. El proxy corta una petición a los 26 segundos aproximadamente.
 
-`vercel.json` y `api/index.js` siguen en el repo por si se vuelve a Vercel; el hosting actual lee de `vercel.json` solo avisos.
+`vercel.json` y `api/index.js` siguen en el repo por si se vuelve a Vercel; el hosting actual toma de `vercel.json` el comando de build.
 
 ## Variables de entorno
 

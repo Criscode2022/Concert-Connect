@@ -4,39 +4,21 @@ title: Testing · CI
 
 # Testing · CI
 
-No hay ningún workflow que compile o pruebe el código. El único fichero en `.github/workflows` es `portfolio-docs.yml`, que pide al portfolio que se reconstruya cuando cambia `docs/`.
+`.github/workflows/ci.yml` corre en cada push y en cada pull request, en este orden:
 
-## Lo que hace de puerta hoy
+1. `pnpm install --frozen-lockfile`
+2. `pnpm run typecheck`
+3. `pnpm test`
+4. `pnpm -r --if-present run build`
 
-El build del hosting propio en cada push a `main`. Si Vite o esbuild no pueden compilar, el deploy falla y producción sigue con la versión anterior. Un error de tipos no lo para, porque ese build no ejecuta `tsc`.
+No usa secretos: los tests traen su propio Postgres y su propia clave para firmar tokens. `pnpm/action-setup` toma la versión de pnpm de `packageManager`.
 
-## Un primer workflow
+El otro workflow, `portfolio-docs.yml`, pide al portfolio que se reconstruya cuando cambia `docs/`.
 
-Sin secretos ni base de datos, solo con lo que ya existe:
+## Lo que hace de puerta
 
-```yaml
-name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run typecheck
-```
-
-`pnpm/action-setup` toma la versión de pnpm de `packageManager`. El job fallaría hoy por los 8 errores de la web (ver [integración](./14-testing-integration.md)): arreglarlos es el paso previo.
+El hosting compila cada push a `main` por su cuenta, a la vez que el CI. Su build pasa el typecheck, así que un error de tipos o de compilación deja producción en la versión anterior. Un test que falla se ve en GitHub, pero no para el deploy.
 
 ## Después
 
-Cuando existan tests unitarios, un paso más en el mismo job. Los de integración y los flujos completos necesitarían una rama de Neon por ejecución y cuentas de prueba de Neon Auth guardadas como secretos.
+Los flujos completos necesitarían una rama de Neon por ejecución y cuentas de prueba de Neon Auth guardadas como secretos.

@@ -58,7 +58,8 @@ Borrar a una persona borra los bolos que creó y, con ellos, las asistencias, co
 ## Fuera del esquema
 
 - **`neon_auth."user"`.** La tabla de cuentas de Neon Auth, en la misma base de datos. La API solo la lee, para completar el nombre de una cuenta nueva (ver [Autenticación](./06-auth.md)).
-- **Bolos iniciales.** Los seis bolos de producción los creó una cuenta de sistema (`auth_id = 'system-conciergo'`) directamente en la base de datos; no hay script de semilla en el repo. Las notas de `.agents/memory` piden no crear personas falsas: llenarían las conexiones de gente con la que nadie puede hablar.
+- **Bolos de demostración.** `lib/db/seed/demo-concerts.sql` añade ocho bolos con artistas y recintos inventados, uno por semana, a nombre de la cuenta de sistema `system-conciergo-demo`. Solo inserta y se puede repetir sin duplicar nada. La fecha guardada es el punto de partida: cuando pasa, la API la adelanta en ciclos de ocho semanas al leerla (`artifacts/api-server/src/lib/demoEvents.ts`).
+- **Bolos iniciales.** Los seis primeros los creó otra cuenta de sistema (`system-conciergo`) directamente en la base de datos, con nombres de artistas reales. Ya han pasado, así que no salen en el cartel, pero se conservan porque tienen asistencias, conexiones y un mensaje de personas reales. Las notas de `.agents/memory` piden no crear personas falsas: llenarían las conexiones de gente con la que nadie puede hablar.
 
 ## Cómo se aplica el esquema
 

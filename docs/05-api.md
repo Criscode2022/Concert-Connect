@@ -26,7 +26,7 @@ Base: `/api`. El contrato es `lib/api-spec/openapi.yaml` (OpenAPI 3.1, 15 operac
 
 | Método | Ruta                      | Acceso   | Qué hace                                                                                             |
 | ------ | ------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| GET    | `/events`                 | opcional | Hasta 50 bolos por fecha descendente; `?genre=` filtra por género exacto                             |
+| GET    | `/events`                 | opcional | Hasta 50 bolos que aún no han empezado, el más cercano primero; `?genre=` filtra por género exacto   |
 | POST   | `/events`                 | sesión   | Crea un bolo y apunta a quien lo crea. 201                                                           |
 | GET    | `/events/:eventId`        | opcional | Un bolo; 404 si no existe                                                                            |
 | DELETE | `/events/:eventId`        | sesión   | Borra un bolo propio (403 si es de otra persona). La interfaz no lo usa                              |
@@ -34,7 +34,7 @@ Base: `/api`. El contrato es `lib/api-spec/openapi.yaml` (OpenAPI 3.1, 15 operac
 | DELETE | `/events/:eventId/attend` | sesión   | Borra la asistencia y las conexiones de ese bolo, con sus mensajes. 204                              |
 | GET    | `/events/stats`           | sesión   | Totales de bolos, personas y bolos futuros, y los cinco géneros con más bolos. La interfaz no lo usa |
 
-Cada bolo se devuelve con `createdBy` (el perfil de quien lo creó), `attendeesCount` e `isAttending`.
+Cada bolo se devuelve con `createdBy` (el perfil de quien lo creó), `attendeesCount`, `isAttending` e `isDemo` (un bolo de demostración, con artista y recinto inventados).
 
 ## Conexiones y mensajes
 

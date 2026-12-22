@@ -28,18 +28,17 @@ Al principio, borrarse de un bolo dejaba vivas las conexiones y se podía seguir
 
 ## Lo que falta
 
-| Hueco                         | Efecto                                                                                                      |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| WebSocket tras el proxy       | Socket.io corre en producción, pero la subida a WebSocket da 400; el chat en vivo no está comprobado allí   |
-| Contador de mensajes          | `unreadCount` cuenta todos los mensajes recibidos; no hay estado de leído, así que nunca baja               |
-| Bolos sin ubicación           | El formulario envía `lat: 0, lng: 0`: un bolo creado desde la app no sale en el mapa de España              |
-| Sin validación en el servidor | Los cuerpos de `POST` y `PUT` no pasan por los esquemas Zod                                                 |
-| Tipos rotos en la web         | `pnpm run typecheck` da 8 errores en `artifacts/conciergo` (ver [integración](./14-testing-integration.md)) |
-| Sin tests automatizados       | Ver [Testing · visión](./12-testing.md)                                                                     |
-| Endpoints sin interfaz        | `DELETE /events/:id` y `GET /events/stats` existen pero ninguna pantalla los usa                            |
+| Hueco                         | Efecto                                                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| WebSocket tras el proxy       | Socket.io corre en producción, pero la subida a WebSocket da 400; el chat en vivo no está comprobado allí |
+| Contador de mensajes          | `unreadCount` cuenta todos los mensajes recibidos; no hay estado de leído, así que nunca baja             |
+| Bolos sin ubicación           | El formulario envía `lat: 0, lng: 0`: un bolo creado desde la app no sale en el mapa de España            |
+| Sin validación en el servidor | Los cuerpos de `POST` y `PUT` no pasan por los esquemas Zod                                               |
+| La web no tiene tests         | Los tests cubren la API; las páginas solo pasan el typecheck (ver [Testing · visión](./12-testing.md))    |
+| Endpoints sin interfaz        | `DELETE /events/:id` y `GET /events/stats` existen pero ninguna pantalla los usa                          |
 
 ## Resultados
 
-- La app está en producción con seis bolos en Madrid y Barcelona, login con email o Google y el ciclo completo: ver el cartel, apuntarse, conectar y chatear.
+- La app está en producción con un cartel de demostración que no caduca, login con email o Google y el ciclo completo: ver el cartel, apuntarse, conectar y chatear.
 - El workspace se lee en orden: contrato → código generado → API Express → páginas React. Un cambio en una respuesta se ve en el contrato antes que en el código.
 - Las páginas se cargan por separado y las dependencias grandes van en trozos propios, así que la landing no descarga el mapa ni el chat.

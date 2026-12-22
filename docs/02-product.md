@@ -31,7 +31,7 @@ Las vistas de `@neondatabase/auth-ui` con el estilo de la app: email y contrase�
 
 ### Eventos (`/events`)
 
-Los bolos ordenados por fecha descendente, el más tardío primero (la API devuelve hasta 50). Cada tarjeta enseña artista, recinto, fecha y asistentes, con el botón de apuntarse. Encima, chips de género construidos con los géneros de los bolos cargados; tocar uno filtra la lista, y tocar el género de una tarjeta hace lo mismo. Mientras llegan los datos y las imágenes se ve un esqueleto, para que la lista no salte. Con sesión, un botón flotante lleva a añadir un bolo.
+Los bolos que aún no han empezado, el más cercano primero (la API devuelve hasta 50). Los de demostración llevan la etiqueta _Demo_ y un aviso arriba explica que artistas y recintos son inventados. Un bolo pasado sale del cartel, pero su ficha, sus conexiones y sus chats siguen abiertos. Cada tarjeta enseña artista, recinto, fecha y asistentes, con el botón de apuntarse. Encima, chips de género construidos con los géneros de los bolos cargados; tocar uno filtra la lista, y tocar el género de una tarjeta hace lo mismo. Mientras llegan los datos y las imágenes se ve un esqueleto, para que la lista no salte. Con sesión, un botón flotante lleva a añadir un bolo.
 
 ### Mapa (`/events/map`)
 

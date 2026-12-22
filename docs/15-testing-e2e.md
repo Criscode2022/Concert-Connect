@@ -9,7 +9,7 @@ No hay Playwright ni otra herramienta de navegador. Los flujos se recorren a man
 ## Recorrido como invitado
 
 1. `/`: el titular _«No dejes que un gran bolo se pierda»_ y los botones Entrar, Unirse y Explorar eventos.
-2. `/events`: los bolos con sus géneros; tocar un género filtra la lista.
+2. `/events`: los bolos por venir con sus géneros y, en los de demostración, la etiqueta _Demo_; tocar un género filtra la lista.
 3. `/events/map`: un marcador por bolo; al tocarlo, su ficha con _Inicia sesión para apuntarte_.
 4. `/events/:id`: la ficha completa con el número de asistentes.
 5. La navegación solo enseña Eventos y Mapa.
