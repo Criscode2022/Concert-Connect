@@ -77,3 +77,11 @@ The tests need no database, account or secret. They send real HTTP and Socket.io
 ## Documentation
 
 [`docs/`](docs/README.md) covers the architecture, API, data model, deployment and decisions, in Spanish.
+
+## License
+
+The code is under the [MIT License](LICENSE). These parts have their own terms:
+
+- **The shadcn/ui components** in `artifacts/conciergo/src/components/ui/` and `artifacts/mockup-sandbox/src/components/ui/` are based on [shadcn/ui](https://github.com/shadcn-ui/ui) under [its own MIT License](artifacts/conciergo/src/components/ui/LICENSE).
+- **The Lucide icons** drawn inline in `artifacts/conciergo/src/components/layout/` are under [their ISC License](artifacts/conciergo/src/components/layout/LUCIDE-LICENSE).
+- **The Google Maps imagery** in one screenshot in `attached_assets/` belongs to Google and its data providers.
