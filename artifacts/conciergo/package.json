@@ -74,8 +74,8 @@
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.1",
-    "@neondatabase/auth-ui": "^0.3.0-beta",
-    "@neondatabase/neon-js": "^0.7.0-beta",
-    "socket.io-client": "^4.8.3"
+    "@neondatabase/auth-ui": "^0.4.0-beta",
+    "@neondatabase/neon-js": "^0.9.0-beta",
+    "socket.io-client": "^4.8.4"
   }
 }

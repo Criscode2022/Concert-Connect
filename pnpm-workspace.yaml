@@ -57,6 +57,17 @@ overrides:
   # drizzle-kit uses esbuild internally on an older version that's vulnerable
   "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
   esbuild: "0.27.3"
+  # Neon's newest auth packages still pin better-auth 1.7.6 and zod 4.1/4.5 exactly, and both have
+  # advisories (GHSA-965c-763c-88jm, GHSA-q747-mqgr-4gh7, GHSA-mrhx-c7xc-m3w5). better-auth's own
+  # packages must share one version. Drop these once @neondatabase/auth pins fixed ones.
+  better-auth: "1.7.31"
+  "@better-auth/core": "1.7.31"
+  "@better-auth/passkey": "1.7.31"
+  "@better-auth/oauth-provider": "1.7.31"
+  "@better-auth/api-key": "1.7.31"
+  "@better-fetch/fetch": "1.3.3"
+  "better-call@1": "1.4.6"
+  "zod@4": "^4.6.6"
 
 allowBuilds:
   esbuild: true
