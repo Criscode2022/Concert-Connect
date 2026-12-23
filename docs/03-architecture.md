@@ -47,7 +47,7 @@ Separar la app del servidor permitía meter Express en una función de Vercel, s
 1. El cliente envía `POST /api/matches/:matchId/messages`.
 2. La API comprueba que la persona pertenece a la conexión, guarda el mensaje y llama a `broadcastMessage()`.
 3. **En local**, Socket.io emite `new_message` a la sala `chat:<matchId>` y el otro navegador lo añade a la caché al instante.
-4. **En producción** el servidor de Socket.io responde (`/api/socket.io` abre sesión por polling), pero el proxy público rechaza la subida a WebSocket con un 400 y el cliente pide WebSocket primero, así que el chat en vivo no está comprobado allí (9 de diciembre de 2026). Si el evento no llega, el otro lado ve el mensaje cuando su caché se refresca: al volver a la pestaña, al reconectar o al abrir el chat. La lista de conexiones se vuelve a pedir cada 20 segundos.
+4. **En producción** funciona igual desde el 23 de diciembre de 2026: la dirección pública acepta la conexión WebSocket en `/api/socket.io` y rechaza un token ausente o no válido. El chat entre dos personas con sesión se comprobó en una copia local detrás del mismo código de proxy, no con cuentas en el sitio público. Un reinicio del servidor corta la conexión y el cliente se vuelve a conectar solo. Si el evento no llega, el otro lado ve el mensaje cuando su caché se refresca: al volver a la pestaña, al reconectar o al abrir el chat. La lista de conexiones se vuelve a pedir cada 20 segundos.
 
 ## Estado en el cliente
 

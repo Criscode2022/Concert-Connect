@@ -30,7 +30,6 @@ Al principio, borrarse de un bolo dejaba vivas las conexiones y se podía seguir
 
 | Hueco                         | Efecto                                                                                                    |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------- |
-| WebSocket tras el proxy       | Socket.io corre en producción, pero la subida a WebSocket da 400; el chat en vivo no está comprobado allí |
 | Contador de mensajes          | `unreadCount` cuenta todos los mensajes recibidos; no hay estado de leído, así que nunca baja             |
 | Bolos sin ubicación           | El formulario envía `lat: 0, lng: 0`: un bolo creado desde la app no sale en el mapa de España            |
 | Sin validación en el servidor | Los cuerpos de `POST` y `PUT` no pasan por los esquemas Zod                                               |

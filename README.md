@@ -72,7 +72,6 @@ The tests need no database, account or secret. They send real HTTP and Socket.io
 - The web app has no automated tests of its own, only the typecheck.
 - The unread badge counts every message received, because the app doesn't track what you've read.
 - Concerts added from the form have no location, so they don't appear in the right place on the map.
-- In production, the public proxy rejected WebSocket upgrades when last checked (9 December 2026). A message may only appear when the chat refreshes.
 
 ## Documentation
 

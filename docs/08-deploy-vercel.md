@@ -40,7 +40,7 @@ La base de datos y Neon Auth son el proyecto Neon `concert-connect-eu`, en Frank
 
 ## Lo que falta
 
-- **WebSocket.** El servidor de Socket.io responde y abre sesión por polling, pero el proxy público rechaza la subida a WebSocket (400). El cliente pide WebSocket primero, así que el chat en vivo no está comprobado en producción; si no llega, el mensaje aparece al refrescar (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
+- **WebSocket.** El proxy público deja pasar la conexión WebSocket desde el 23 de diciembre de 2026. Para probarla con `curl` hace falta `--http1.1`: con HTTP/2 se pierde la cabecera `Upgrade` y Socket.io responde 400. Si un mensaje no llega en vivo, aparece al refrescar (ver [Arquitectura](./03-architecture.md#cómo-llega-un-mensaje)).
 - **Migraciones en el deploy.** El esquema se aplica a mano con `drizzle-kit push` antes de desplegar código que lo necesite.
 - **Disponibilidad.** La app depende de que el Mac esté encendido.
 
